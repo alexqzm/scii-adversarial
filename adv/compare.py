@@ -65,7 +65,7 @@ def mutation_rows(res):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="adv.compare")
-    ap.add_argument("kind", choices=["analysis", "monotonicity", "emulation", "mutation"])
+    ap.add_argument("kind", choices=["analysis", "monotonicity", "emulation", "mutation", "posthoc"])
     ap.add_argument("new")
     ap.add_argument("saved", nargs="?")
     ap.add_argument("--subset", action="store_true")

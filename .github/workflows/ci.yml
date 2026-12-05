@@ -39,6 +39,10 @@ jobs:
         run: |
           python -m adv.analysis --out "$RUNNER_TEMP/analysis.json"
           python -m adv.compare analysis "$RUNNER_TEMP/analysis.json"
+      - name: Анализы вне программы (по рецензии) совпадают с results/posthoc.json
+        run: |
+          python -m adv.posthoc --out "$RUNNER_TEMP/posthoc.json"
+          python -m adv.compare posthoc "$RUNNER_TEMP/posthoc.json"
       - name: Сводка results/summary.md совпадает с результатами
         run: |
           python -m adv.report

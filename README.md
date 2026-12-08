@@ -173,6 +173,17 @@ python paper/vak6/fig1.py fig1                # fig1.png, fig1.tif и fig1.jpg, 
 
 Числам хватает основной установки. Рисунку нужны matplotlib и шрифт Liberation Serif (в Debian и Ubuntu пакет `fonts-liberation`). Без него matplotlib выдаст предупреждение и подставит запасной шрифт, вид рисунка изменится. В основную `requirements.txt` matplotlib не входит: рисунок не участвует в проверках CI.
 
+### Журнальная версия статьи (Computers & Security)
+
+```bash
+python paper/cose/verify_repo.py results/analysis.json   # независимая реализация против results/: 792 семейства, пороги, таблицы
+python paper/cose/algo.py                                 # поиск минимальных наборов без перебора против перебора (около 30 с)
+python paper/cose/cases.py                                # модели npm и Uptane
+python paper/cose/props.py                                # монотонность и условия утверждения о калибровке (около 7 мин)
+```
+
+Скрипты не импортируют код из `adv/` и scii-gate, считают в точных дробях и обходятся стандартной библиотекой Python. Описание на английском в [paper/cose/README.md](paper/cose/README.md).
+
 ## Состав
 
 | Путь | Содержание |
@@ -189,6 +200,7 @@ python paper/vak6/fig1.py fig1                # fig1.png, fig1.tif и fig1.jpg, 
 | `adv/posthoc.py` | анализы вне программы по замечаниям рецензента (`results/posthoc.json`) |
 | `results/` | результаты прогонов и сводка |
 | `paper/vak6/` | пересчёт чисел статьи (`article_numbers.py`) и рисунок (`fig1.py`) |
+| `paper/cose/` | журнальная версия статьи: независимая реализация модели в точной арифметике, поиск минимальных наборов без перебора, модели npm и Uptane |
 
 ## Ссылки
 

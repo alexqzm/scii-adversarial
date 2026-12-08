@@ -44,3 +44,24 @@ def test_fig1_runs(tmp_path):
     assert r.returncode == 0, r.stderr
     for ext in ("png", "tif", "jpg"):
         assert os.path.getsize("%s.%s" % (base, ext)) > 0
+
+
+def test_cose_reimplementation_matches_results():
+    # Независимая реализация модели (paper/cose/hmr.py) против results/analysis.json: все 792 семейства
+    r = _run(os.path.join("paper", "cose", "verify_repo.py"), os.path.join("results", "analysis.json"))
+    assert r.returncode == 0, r.stderr
+    assert "families compared, mismatches: 0" in r.stdout
+
+
+def test_cose_algorithms_agree_with_enumeration():
+    # Замкнутая форма, совместная генерация и поуровневый поиск k против полного перебора
+    r = _run(os.path.join("paper", "cose", "algo.py"))
+    assert r.returncode == 0, r.stderr
+    assert "disagreements: 0" in r.stdout
+
+
+def test_cose_cases_run():
+    # Модели npm и Uptane; внутри каждое семейство сверяется с совместной генерацией
+    r = _run(os.path.join("paper", "cose", "cases.py"))
+    assert r.returncode == 0, r.stderr
+    assert "Uptane t=3 of 3" in r.stdout

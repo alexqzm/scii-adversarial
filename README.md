@@ -1,6 +1,7 @@
 # scii-adversarial
 
 [![CI](https://github.com/alexqzm/scii-adversarial/actions/workflows/ci.yml/badge.svg)](https://github.com/alexqzm/scii-adversarial/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24985925.svg)](https://doi.org/10.5281/zenodo.24985925)
 
 Эмуляция атак на правило допуска обновлений SCII и сравнение его стойкости с другими правилами допуска. Объект испытаний — модуль допуска [scii-gate](https://github.com/alexqzm/scii-gate) (версия 0.1.5, DOI [10.5281/zenodo.24005892](https://doi.org/10.5281/zenodo.24005892)) на реальном конвейере сборки прошивки ArduPilot Copter-4.5.7 для платы CubeOrange.
 
